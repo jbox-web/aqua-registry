@@ -226,13 +226,17 @@ packages:
     repo_name: crystalreleaser
     description: Release automation for Crystal projects
     version_constraint: "true"
-    asset: "crystalreleaser_{{trimV .Version}}_{{.OS}}_{{.Arch}}.tar.gz"
+    asset: "crystalreleaser_{{trimV .Version}}_{{.OS}}_{{.Arch}}.{{.Format}}"
     format: tar.gz
+    overrides:
+      - goos: windows
+        format: zip
     files:
       - name: crystalreleaser
     supported_envs:
       - darwin
       - linux
+      - windows
     checksum:
       type: github_release
       asset: checksums.txt
